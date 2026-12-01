@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CampBite</title>
+<style>
+:root{--ink:#17243a;--blue:#315c91;--orange:#f2a65a;--muted:#68758a;--line:#e6e9ef}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:white;padding:18px max(5vw,18px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:1.6rem;font-weight:850}.brand span{color:var(--orange)}header p{margin:0;color:#c7d2e2}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+main{max-width:1050px;margin:28px auto;padding:0 18px}
+.hero{padding:24px;border-radius:20px;background:linear-gradient(120deg,#e8f0fa,#fff1df);margin-bottom:20px}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.13em;color:var(--blue);text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,2.7rem);line-height:1.1;margin:7px 0}h2{font-size:1.2rem;margin:0 0 14px}
+.hero p,.muted{color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:19px}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{border:1px solid var(--line);border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:7px}
+.pic{height:75px;background:#f7f3eb;border-radius:10px;display:grid;place-items:center;font-size:2.5rem}
+.item h3{margin:0}.desc{font-size:.85rem;color:var(--muted);min-height:38px}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.primary,.secondary,.add{border:0;border-radius:9px;padding:10px 13px;font-weight:750}
+.primary{background:var(--blue);color:white}.secondary{background:#edf1f6;color:var(--ink)}.add{background:var(--orange);color:#342312;padding:8px 11px}
+.cartrow{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}
+.qty{display:flex;align-items:center;gap:6px}.qty button{background:white;border:1px solid var(--line);border-radius:6px}
+.total{display:flex;justify-content:space-between;font-weight:850;border-top:1px solid var(--line);padding-top:12px;margin:12px 0}
+.field{display:grid;gap:5px;margin:10px 0}.field label{font-weight:700;font-size:.88rem}
+.field input,.field textarea,.field select{width:100%;border:1px solid #ccd4df;border-radius:8px;padding:10px;background:white}
+.field textarea{min-height:65px}.status,.note{background:#f1f5f9;border-radius:10px;padding:11px;margin-top:12px;font-size:.88rem}
+.stars{display:flex;gap:6px}.star{font-size:1.8rem;color:#c7ced8;border:0;background:none;padding:0}.star.on{color:#e5a52f}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:.82rem}
+@media(max-width:700px){.layout{grid-template-columns:1fr}}@media(max-width:420px){.menu{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div><div class="brand">Camp<span>Bite</span></div><p>School food, made simpler.</p></div><button class="secondary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Cart: <b id="count">0</b></button></header>
+<main>
+<section class="hero"><div class="eyebrow">Student food ordering</div><h1>Choose it. Order it. Pick it up.</h1><p>Browse the sample menu, add items to your cart, and place a demo order. This prototype does not send orders to a real cafeteria.</p></section>
+<div class="layout">
+<section class="panel"><h2>Today's menu</h2><div class="menu" id="menu"></div></section>
+<aside class="panel" id="order"><h2>Your order</h2><div id="cart" class="muted">Your cart is empty. Add something from the menu.</div><div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+<div class="field"><label for="student">Student name</label><input id="student" placeholder="Enter your name"></div>
+<div class="field"><label for="pickup">Pickup time</label><select id="pickup"><option>Next available break</option><option>Lunch</option><option>After school</option></select></div>
+<button class="primary" id="place" style="width:100%">Place demo order</button><div class="status" id="status" aria-live="polite">No order placed yet.</div><p class="muted" style="font-size:.8rem">Demo only: no payment is collected.</p></aside>
+</div>
+<section class="panel" style="margin-top:18px"><h2>Rate the service</h2><p class="muted">Rate the ordering and pickup service, not the food.</p><div class="field"><label>Choose a rating</label><div class="stars" id="stars"><button class="star" data-n="1" aria-label="1 star">★</button><button class="star" data-n="2" aria-label="2 stars">★</button><button class="star" data-n="3" aria-label="3 stars">★</button><button class="star" data-n="4" aria-label="4 stars">★</button><button class="star" data-n="5" aria-label="5 stars">★</button></div></div><div class="field"><label for="review">Comment (optional)</label><textarea id="review" placeholder="How was the service?"></textarea></div><button class="secondary" id="send">Submit service rating</button><p class="muted" id="feedback" aria-live="polite"></p></section>
+</main><footer>CampBite · Student project prototype · Sample menu and prices</footer>
+<script>
+const foods=[{id:1,n:"Chicken sandwich",d:"Grilled chicken, lettuce and cheese.",p:12.5,e:"🥪"},{id:2,n:"Cheese bread",d:"A warm Brazilian snack.",p:6,e:"🧀"},{id:3,n:"Fruit cup",d:"Fresh seasonal fruit.",p:8,e:"🍓"},{id:4,n:"Juice",d:"Chilled fruit juice.",p:5.5,e:"🧃"}];
+let cart={},rating=0;const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+document.getElementById("menu").innerHTML=foods.map(x=>`<article class="item"><div class="pic">${x.e}</div><h3>${x.n}</h3><div class="desc">${x.d}</div><div class="bottom"><b>${brl(x.p)}</b><button class="add" onclick="add(${x.id})">Add</button></div></article>`).join("");
+function add(id){cart[id]=(cart[id]||0)+1;draw()}
+function qty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];draw()}
+function draw(){let rows=Object.entries(cart),count=rows.reduce((s,[,q])=>s+q,0);document.getElementById("count").textContent=count;document.getElementById("cart").innerHTML=rows.length?rows.map(([id,q])=>{let x=foods.find(f=>f.id==id);return `<div class="cartrow"><span>${x.n}<br><small>${brl(x.p*q)}</small></span><span class="qty"><button onclick="qty(${id},-1)">−</button>${q}<button onclick="qty(${id},1)">+</button></span></div>`}).join(""):'Your cart is empty. Add something from the menu.';document.getElementById("total").textContent=brl(rows.reduce((s,[id,q])=>s+foods.find(x=>x.id==id).p*q,0))}
+document.getElementById("place").onclick=()=>{let name=document.getElementById("student").value.trim();if(!Object.keys(cart).length){alert("Add an item first.");return}if(!name){alert("Enter your name.");return}let num=Math.floor(1000+Math.random()*9000);document.getElementById("status").textContent=`Order #${num} received for ${name}. Pickup: ${document.getElementById("pickup").value}. Demo status: Preparing.`;cart={};draw()};
+document.querySelectorAll(".star").forEach(b=>b.onclick=()=>{rating=+b.dataset.n;document.querySelectorAll(".star").forEach(s=>s.classList.toggle("on",+s.dataset.n<=rating))});
+document.getElementById("send").onclick=()=>{let f=document.getElementById("feedback");if(!rating){f.textContent="Choose a star rating first.";return}f.textContent=`Thanks! Your ${rating}-star service rating was recorded for this demo.`;rating=0;document.querySelectorAll(".star").forEach(s=>s.classList.remove("on"));document.getElementById("review").value=""};
+draw();
+</script></body></html>
